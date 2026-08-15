@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Contact Us | YOUR COMPANY NAME</title>
+  <meta name="description" content="Contact us for formwork and scaffolding solutions.">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="inner-page contact-page">
+
+  <div class="topbar"><div class="container topbar-inner"></div></div>
+
+  <header class="site-header">
+    <div class="container header-inner"></div>
+  </header>
+
+  <main>
+
+    <section class="inner-hero">
+      <div class="container inner-hero-content">
+        <p class="eyebrow">GET IN TOUCH</p>
+        <h1>Let's talk<br>about your project.</h1>
+        <p>Have a project requirement or enquiry? Send us a few details and our team will get back to you.</p>
+      </div>
+    </section>
+
+    <section class="section contact-main">
+      <div class="container">
+
+        <div class="contact-form-heading">
+          <p class="eyebrow">SEND AN ENQUIRY</p>
+          <h2>Tell us about your project.</h2>
+        </div>
+
+        <form class="contact-form">
+          <div class="form-row">
+            <label>
+              <span>Your Name</span>
+              <input type="text" name="name" placeholder="Enter your name" required>
+            </label>
+
+            <label>
+              <span>Your Work / Company</span>
+              <input type="text" name="work" placeholder="Company or work" required>
+            </label>
+          </div>
+
+          <label>
+            <span>Your Query</span>
+            <textarea name="query" rows="6" placeholder="Tell us briefly about your requirement..." required></textarea>
+          </label>
+
+          <button type="submit" class="btn primary">Send Enquiry</button>
+        </form>
+
+        <div class="contact-or"><span>OR</span></div>
+
+        <div class="contact-alternatives">
+          <div class="contact-alternative">
+            <span>EMAIL</span>
+            <a href="#" data-email></a>
+          </div>
+
+          <div class="contact-alternative">
+            <span>PHONE</span>
+            <a href="#" data-phone></a>
+          </div>
+
+          <div class="contact-alternative">
+            <span>INSTAGRAM</span>
+            <a href="#" target="_blank" rel="noopener" data-instagram>Follow our work →</a>
+          </div>
+
+          <div class="contact-alternative">
+            <span>ADDRESS</span>
+            <a href="#" target="_blank" rel="noopener" data-address></a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section contact-map-section">
+      <div class="container">
+
+        <div class="contact-map-heading">
+          <p class="eyebrow">FIND US</p>
+          <h2>Our location.</h2>
+          <p>Temporary map location: Supreme Court of India. Replace this location with your actual office location later.</p>
+        </div>
+
+        <div class="map-frame">
+          <iframe
+            src="https://www.google.com/maps?q=Supreme%20Court%20of%20India&output=embed"
+            title="Supreme Court of India map"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid"></div>
+    <div class="container footer-bottom"></div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const S = SITE;
+
+      const email = document.querySelector("[data-email]");
+      email.textContent = S.contact.email;
+      email.href = "mailto:" + S.contact.email;
+
+      const phone = document.querySelector("[data-phone]");
+      phone.textContent = S.contact.phone;
+      phone.href = "tel:" + S.contact.phone.replace(/\s/g, "");
+
+      document.querySelector("[data-instagram]").href = S.social.instagram;
+
+      const address = document.querySelector("[data-address]");
+      address.textContent = S.contact.address;
+      address.href = S.contact.mapUrl;
+
+      document.querySelector(".contact-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const data = new FormData(event.currentTarget);
+
+        const subject = encodeURIComponent("Website Enquiry - " + data.get("name"));
+        const body = encodeURIComponent(
+          "Name: " + data.get("name") +
+          "\nWork / Company: " + data.get("work") +
+          "\n\nQuery:\n" + data.get("query")
+        );
+
+        window.location.href =
+          "mailto:" + S.contact.email +
+          "?subject=" + subject +
+          "&body=" + body;
+      });
+    });
+  </script>
+
+  <style>
+    .contact-main { background: #fff; }
+
+    .contact-form-heading {
+      max-width: 700px;
+      margin-bottom: 42px;
+    }
+
+    .contact-form-heading h2 {
+      margin: 0;
+      font-size: clamp(38px, 5vw, 62px);
+      line-height: 1;
+      letter-spacing: -.05em;
+    }
+
+    .contact-form { max-width: 900px; }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .contact-form label {
+      display: block;
+      margin-bottom: 14px;
+    }
+
+    .contact-form label span {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--gray);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      box-sizing: border-box;
+      border: 1px solid var(--border);
+      background: #f8f9fa;
+      padding: 17px 18px;
+      color: var(--navy);
+      font: inherit;
+      font-size: 14px;
+      outline: none;
+      border-radius: 0;
+      resize: vertical;
+      transition: border-color .2s, background .2s;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: var(--yellow);
+      background: #fff;
+    }
+
+    .contact-form textarea { min-height: 155px; }
+
+    .contact-form .btn {
+      margin-top: 8px;
+      border: 0;
+      cursor: pointer;
+    }
+
+    .contact-or {
+      max-width: 900px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin: 58px 0 32px;
+      color: var(--gray);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .14em;
+    }
+
+    .contact-or::before,
+    .contact-or::after {
+      content: "";
+      height: 1px;
+      background: var(--border);
+      flex: 1;
+    }
+
+    .contact-alternatives {
+      max-width: 900px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border-top: 1px solid var(--border);
+    }
+
+    .contact-alternative {
+      min-height: 92px;
+      padding: 18px 24px 18px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .contact-alternative:nth-child(even) {
+      padding-left: 24px;
+      border-left: 1px solid var(--border);
+    }
+
+    .contact-alternative span {
+      color: var(--gray);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .13em;
+    }
+
+    .contact-alternative a {
+      font-size: 14px;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-map-section { background: var(--light); }
+
+    .contact-map-heading { margin-bottom: 28px; }
+
+    .contact-map-heading h2 {
+      margin: 0;
+      font-size: clamp(36px, 4vw, 54px);
+      line-height: 1;
+      letter-spacing: -.05em;
+    }
+
+    .contact-map-heading p:last-child {
+      max-width: 620px;
+      margin-top: 15px;
+      color: var(--gray);
+      font-size: 13px;
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 430px;
+      background: #ddd;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .map-frame iframe {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border: 0;
+    }
+
+    @media (max-width: 700px) {
+      .form-row,
+      .contact-alternatives {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-alternative,
+      .contact-alternative:nth-child(even) {
+        padding: 18px 0;
+        border-left: 0;
+      }
+
+      .map-frame { height: 330px; }
+    }
+  </style>
+
+</body>
+</html>
